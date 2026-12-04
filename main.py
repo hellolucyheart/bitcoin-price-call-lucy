@@ -1,57 +1,70 @@
-"""Bitcoin Price Call: One Number, One Case — entry program.
+"""One Bitcoin price call, one case — entry program.
 
-Writes one short Bitcoin price forecast to /output/entry.txt: a specific
-BTC/USD price for 21:00 WIB (14:00 UTC) on 5 December 2026, plus the
-reasoning behind that number and what would prove the call wrong.
+Prints nothing to stdout; it writes a single 270-character forecast to
+/output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt): BTC $55,500 at
+21:00 WIB on 5 December 2026, the reasoning in one breath, and the level
+that would kill the call.
 
-The call: $55,500. Bitcoin plunged to $50,730 on 3 December 2026 on
-quantum-computing panic after the NSA's post-quantum warning — a story
-about the future, not a change in Bitcoin's code — and already bounced
-7% off that low. Spot-ETF flows turned: IBIT inflows ended a record
-$4.18B outflow streak. With the panic fading, the next magnet is the
-broken 21 November floor at $55,501, so the bounce reaches $55,500 by
-21:00 WIB on 5 December. A break back below $50,730 kills the case.
+Why that number: 3 December's crash to $50,730 was a quantum-computing
+scare, not a change in Bitcoin itself, and the price already bounced 7%
+off the low while IBIT inflows snapped a record $4.18B ETF outflow
+streak. A fading panic bounces to the nearest broken floor — the
+21 November floor at $55,501 — so the call is $55,500. Wrong if $50,730
+breaks again.
 """
 
 import os
 import sys
 
-MAX_CHARS = 280
+CHAR_LIMIT = 280
+PRICE_CALL = "$55,500"
+DEADLINE_STAMP = "21:00 WIB, 5 Dec 2026"
+KILL_LEVEL = "$50,730"
 
-FORECAST = (
-    "BTC $55,500 at 21:00 WIB, 5 Dec 2026. Dec 3's plunge to $50,730 was "
-    "quantum panic, not a change in Bitcoin's code; it already bounced 7% "
-    "off the low, IBIT inflows ended a $4.18B ETF outflow streak. Next "
-    "magnet: the broken 21 Nov floor at $55,501. Dead if $50,730 breaks."
-)
+# The forecast, kept as pieces so no line runs long; joined exactly.
+FORECAST_PIECES = [
+    "BTC $55,500 at 21:00 WIB, 5 Dec 2026. ",
+    "Dec 3's plunge to $50,730 was quantum panic, not a change in ",
+    "Bitcoin's code; it already bounced 7% off the low, IBIT inflows ",
+    "ended a $4.18B ETF outflow streak. Next magnet: the broken 21 Nov ",
+    "floor at $55,501. Dead if $50,730 breaks.",
+]
 
 
-def validate(forecast: str) -> str:
-    """Return the forecast, or raise if it breaks the gate's limits."""
-    text = forecast.strip()
-    if not text:
+def build_forecast() -> str:
+    """Join the pieces into the single forecast string."""
+    return "".join(FORECAST_PIECES)
+
+
+def check_entry(text: str) -> str:
+    """Return the entry, or raise when it breaks the contest gate."""
+    entry = text.strip()
+    if not entry:
         raise ValueError("entry must not be blank")
-    if len(text) > MAX_CHARS:
-        raise ValueError(f"entry must be 1-{MAX_CHARS} chars, got {len(text)}")
-    if "$55,500" not in text or "5 Dec" not in text or "21:00" not in text:
-        raise ValueError("entry must name a definite price and the 5 Dec 21:00 hour")
-    if "Dead if" not in text:
-        raise ValueError("entry must name what would prove the call wrong")
-    return text
+    if len(entry) > CHAR_LIMIT:
+        raise ValueError(
+            f"entry must be 1-{CHAR_LIMIT} chars, got {len(entry)}"
+        )
+    for must in (PRICE_CALL, "5 Dec", "21:00", KILL_LEVEL, "$55,501"):
+        if must not in entry:
+            raise ValueError(f"entry must name {must}")
+    if "Dead if" not in entry:
+        raise ValueError("entry must say what would prove it wrong")
+    return entry
 
 
-def main() -> int:
+def run() -> int:
     try:
-        forecast = validate(FORECAST)
+        entry = check_entry(build_forecast())
     except ValueError as exc:
         print(f"invalid entry: {exc}", file=sys.stderr)
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(forecast)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(entry)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())

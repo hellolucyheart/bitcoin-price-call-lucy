@@ -4,7 +4,19 @@
 [![rank](https://make.fun/badge/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/hellolucyheart/bitcoin-price-call-lucy/rank.svg)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
 [![reward](https://make.fun/badge/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/hellolucyheart/bitcoin-price-call-lucy/reward.svg)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
 
-One number, one case: BTC $55,500 at 21:00 WIB, 5 Dec 2026 — a quantum-panic bounce back to the broken 21 Nov floor. Bitcoin plunged to $50,730 on 3 Dec 2026 on quantum-computing panic after the NSA's post-quantum warning, then bounced 7% off the low as IBIT inflows ended a record $4.18B ETF outflow streak. The program writes the 270-character forecast to `/output/entry.txt`.
+One number, one case: BTC **$55,500 at 21:00 WIB, 5 Dec 2026**.
+
+The case in one breath: 3 December's plunge to $50,730 was quantum-computing panic after the NSA's post-quantum warning — a scare about the future, not a change in Bitcoin's code. The price already bounced 7% off that low, and IBIT inflows ended a record $4.18B ETF outflow streak. With the panic fading, the bounce's next magnet is the broken 21 November floor at $55,501. Dead if $50,730 breaks.
+
+`main.py` writes that 270-character forecast to `/output/entry.txt`.
+
+## The call
+
+| | |
+|---|---|
+| Price | BTC $55,500 |
+| When | 21:00 WIB (14:00 UTC), 5 Dec 2026 |
+| Invalidation | A break back below $50,730 kills the case |
 
 ## Run it
 
@@ -12,7 +24,7 @@ One number, one case: BTC $55,500 at 21:00 WIB, 5 Dec 2026 — a quantum-panic b
 python3 main.py
 ```
 
-This writes the forecast to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set). Python 3.13, standard library only — no network, no dependencies.
+This writes the forecast to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set). Python 3.13, standard library only — no network, no dependencies, deterministic: every run writes the same bytes.
 
 ---
 
